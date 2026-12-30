@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f0602e"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2cf"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+  <linearGradient id="go" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f9e55"/><stop offset="1" stop-color="#49d17f"/></linearGradient>
+  <filter id="gl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<g font-family="'Baloo 2','Nunito',Arial,sans-serif" font-weight="800" stroke="#c2531a" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+  <!-- wind 74% -->
+  <text x="30" y="130" font-size="30" fill="#fffaf0">wind</text>
+  <rect x="148" y="110" width="130" height="26" rx="13" fill="#a8400f" fill-opacity=".35" stroke="none"/>
+  <rect x="148" y="110" width="96" height="26" rx="13" fill="url(#pu)" stroke="none"/>
+  <text x="374" y="130" font-size="28" fill="#fffaf0" text-anchor="end">74%</text>
+  <!-- acorn 81% -->
+  <text x="30" y="212" font-size="30" fill="#fffaf0">acorn</text>
+  <rect x="148" y="192" width="130" height="26" rx="13" fill="#a8400f" fill-opacity=".35" stroke="none"/>
+  <rect x="148" y="192" width="105" height="26" rx="13" fill="url(#pu)" stroke="none"/>
+  <text x="374" y="212" font-size="28" fill="#fffaf0" text-anchor="end">81%</text>
+  <!-- pine 98% -->
+  <rect x="148" y="274" width="127" height="26" rx="13" fill="#49d17f" opacity=".6" filter="url(#gl)" stroke="none"/>
+  <text x="30" y="294" font-size="30" fill="#fff">pine</text>
+  <rect x="148" y="274" width="130" height="26" rx="13" fill="#a8400f" fill-opacity=".35" stroke="none"/>
+  <rect x="148" y="274" width="127" height="26" rx="13" fill="url(#go)" stroke="none"/>
+  <text x="374" y="294" font-size="28" fill="#fff" text-anchor="end">98%</text>
+</g>
+</svg>

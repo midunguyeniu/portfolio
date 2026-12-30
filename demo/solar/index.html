@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><script>(()=>{const i=()=>{const o=new Map;return{getItem:r=>o.has(String(r))?o.get(String(r)):null,setItem:(r,s)=>{o.set(String(r),String(s))},removeItem:r=>{o.delete(String(r))},clear:()=>o.clear(),key:r=>[...o.keys()][r]??null,get length(){return o.size}}},S=(o,r,s)=>{try{Object.defineProperty(o,r,{value:s,configurable:!0})}catch{}};S(window,"localStorage",i()),S(window,"sessionStorage",i()),S(window,"caches",void 0);const k=new Promise(()=>{});S(navigator,"serviceWorker",{register:()=>k,ready:k,controller:null,addEventListener(){},getRegistration:async()=>{},getRegistrations:async()=>[]}),S(navigator,"sendBeacon",()=>!0),window.WebSocket=class{constructor(){this.readyState=3}addEventListener(){}send(){}close(){}},window.demoClock=(o,r,s)=>{const c=Date,p=new c,f=s?c.parse(p.toLocaleDateString("en-CA",{timeZone:"Asia/Ho_Chi_Minh"})+`T${String(o).padStart(2,0)}:${String(r).padStart(2,0)}:00+07:00`):new c().setHours(o,r,0,0),d=f-c.now();window.Date=class extends c{constructor(...u){u.length?super(...u):super(c.now()+d)}static now(){return c.now()+d}}},window.demoJson=(o,r=200)=>new Response(JSON.stringify(o),{status:r,headers:{"content-type":"application/json"}});const M=window.demoRoutes=[];window.demoFetch=window.fetch.bind(window),window.fetch=async(o,r)=>{const s=new URL(typeof o=="string"?o:o.url??String(o),"http://demo/app/");for(const c of M){const p=await c(s,r);if(p)return p}return demoJson({},404)},addEventListener("click",o=>{const r=o.target.closest?.("a[href]");if(!r)return;const s=r.getAttribute("href");/^(#|blob:|data:)/.test(s)||r.hasAttribute("download")||(o.preventDefault(),/^https:\/\/open-meteo\.com/.test(s)&&open(s,"_blank","noopener"))},!0);const g="*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}";addEventListener("DOMContentLoaded",()=>{document.head.insertAdjacentHTML("beforeend",`<style>${g}</style>`),parent!==window&&setInterval(()=>{try{parent.postMessage({bar:(o=>{const r=o.document,s=l=>o.getComputedStyle(l),c=l=>(l.match(/[\d.]+/g)||[0,0,0,0]).map(Number),p=l=>{const _=c(s(l).backgroundColor);return _.length<4||_[3]>0};let f=[r.body,r.documentElement].find(p),d=f?c(s(f).backgroundColor):[255,255,255],u=r.elementFromPoint(195,1),y=null,h=!1;for(;u&&u!==r.body&&u!==r.documentElement;u=u.parentElement)!y&&p(u)&&(y=u),y&&/fixed|sticky/.test(s(u).position)&&(h=!0);if(y&&h){const l=c(s(y).backgroundColor),_=l[3]??1;d=[0,1,2].map(t=>l[t]*_+d[t]*(1-_))}return d=d.slice(0,3).map(Math.round),"background:rgb("+d+");color:"+(d[0]*.3+d[1]*.59+d[2]*.11>140?"#15171a":"#fff")})(window)},"*")}catch{}},250)})})(),demoClock(13,10,1),localStorage.setItem("session",'{"token":"demo","memberId":"1"}'),(()=>{const i=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Ho_Chi_Minh"}),S=790,k=6,M=t=>String(t).padStart(2,"0"),g=t=>t.toISOString().slice(0,10),o=t=>new Date(t+"T00:00:00Z"),r=t=>{let e=2166136261;for(const n of t)e=Math.imul(e^n.charCodeAt(0),16777619);return e^=e>>>15,e=Math.imul(e,2246822507),e^=e>>>13,(e>>>0)/4294967296},s=t=>t===i?.93:.55+.45*Math.sqrt(r("sky"+t)),c=(t,e)=>{const n=(e-360)/720;return n<=0||n>=1?0:940*s(t)*Math.sin(Math.PI*n)**1.25},p=new Map;function f(t){if(p.has(t))return p.get(t);const e=(o(i)-o(t))/864e5,n=e<=24?.68:.83,a=[],m=10,T={Production:0,Consumption:0,powerFromGrid:0,powerToGrid:0,powerToBattery:0,powerFromBattery:0};let D=24+10*r("soc"+t);const O=w=>.9+.2*r(t+w);for(let w=0;w<(t===i?S+1:1440);w+=5){const L=c(t,w)/1e3*k*n*(.94+.06*O(w)),v=(C,G,W)=>W*Math.exp(-(((w-C)/G)**2)),I=(.38+v(410,45,.9)+v(720,70,1.1)+v(1170,110,2.1)+v(1350,90,.8))*O("u"+w)*(.85+.3*r("use"+t));let E=L-I,F=0,A=0,$=0,B=0;E>0?(F=D<100?Math.min(E,3):0,B=E-F):(A=D>20?Math.min(-E,3):0,$=-E-A),D=Math.max(15,Math.min(100,D+(F*.96-A)/12/m*100));const b=C=>Math.round(C*1e3);a.push({inTime:`${M(w/60|0)}:${M(w%60)}:00`,Production:b(L),Consumption:b(I),powerFromGrid:b($),powerToGrid:b(B),powerToBattery:b(F),powerFromBattery:b(A),epsload:b(I*.7),load:b(I*.3),SOC:Math.round(D)});for(const C in T)T[C]+=a.at(-1)[C]/12e3}const P={rows:a,sum:T};return p.set(t,P),P}const d=g(new Date(+o(i)-303*864e5)),u=(t,e)=>{for(const n in t)t[n]+=e[n]},y=(t,e)=>{const n=[];for(let a=new Date(Date.UTC(t,e-1,1));a.getUTCMonth()===e-1;a=new Date(+a+864e5))g(a)>=d&&g(a)<=i&&n.push({day:a.getUTCDate(),...f(g(a)).sum});return n},h=f(i).rows.at(-1),l=f(i).sum,_={plants:()=>[{id:"1",name:"Demo Home",kwp:k,installed:d,lastUpdate:`${i} 13:10`,nowW:h.Production,todayWh:l.Production*1e3,totalWh:6124e3}],energy:t=>{const e=t.get("date"),n=e.split("-").map(Number);return n.length===3?{demo:{data:e>=d&&e<=i?f(e).rows:[]}}:n.length===2?y(...n):Array.from({length:12},(a,m)=>{const T={Production:0,Consumption:0,powerFromGrid:0,powerToGrid:0,powerToBattery:0,powerFromBattery:0};return y(n[0],m+1).forEach(D=>{const{day:O,...P}=D;u(T,P)}),{month:m+1,...T}})},sun:t=>{const e=[],n=[];for(let a=o(t.get("start"));a<=o(t.get("end"));a=new Date(+a+864e5))for(let m=0;m<24;m++)e.push(`${g(a)}T${M(m)}:00`),n.push(Math.round(c(g(a),m*60-30)));return{time:e,ghi:n}},weather:()=>{const t=Array.from({length:9},(n,a)=>g(new Date(+o(i)+(a-1)*864e5))),e=n=>t.map((a,m)=>n[m]);return{current:{is_day:1,temperature_2m:32,relative_humidity_2m:58,weather_code:1,wind_speed_10m:2.6,shortwave_radiation:842},daily:{time:t,weather_code:e([2,1,2,80,3,1,0,61,2]),temperature_2m_max:e([32,33,32,30,31,33,34,30,32]),temperature_2m_min:e([23,23,24,23,22,22,23,23,23]),sunrise:t.map(n=>n+"T06:08"),sunset:t.map(n=>n+"T17:41"),precipitation_sum:e([1,0,0,6,1,0,0,8,1]),precipitation_probability_max:e([20,5,15,70,35,10,5,75,25]),shortwave_radiation_sum:e([18,21,19,13,16,21,22,12,18])},hourly:{time:t.flatMap(n=>Array.from({length:24},(a,m)=>`${n}T${M(m)}:00`)),shortwave_radiation:t.flatMap(n=>Array.from({length:24},(a,m)=>Math.round(c(n,m*60-30))))}}},device:()=>({errors:[],inverters:[{GoodsID:"DEMO-0001",ModelName:"Demo 6K",DataTime:`${i} 13:10`,Htotal:3480,detail:{TotalDCpower:h.Production,Peackpower:4380,brand:"Demo",SOC:h.SOC,SOH:100,BMS_temp:31,volt:53.2,cur:24.5,batChrg:l.powerToBattery,batDischrg:l.powerFromBattery,Etotal_batChrg:1820,Etotal_batDischrg:1712,capacity:200,gridVac:229.4,gridFac:50.01,gridIac:.2,gridCurrpac:0,EFDay:l.powerFromGrid,EFTotal:940,ETDay:l.powerToGrid,ETTotal:610,epsVac:230,epsFac:50,epsIac:3.1,epsCurrpac:h.epsload,EPSDay:4.1,EToday:l.Production,ETotal:6124,WifiStrength:88,ESP32Version:{Status:"Online",SN:"DEMO-WIFI",Version:"1.0"},data:{Pac:h.Production,Vdc:[342,338],Idc:[6.1,6],Pdc:[h.Production/2,h.Production/2]}}}]})};demoRoutes.push(t=>t.pathname.startsWith("/api/")&&demoJson(_[t.pathname.slice(5)]?.(t.searchParams)??{token:"demo",memberId:"1"}))})(),addEventListener("click",i=>{i.target.closest?.("#logout")&&(i.stopImmediatePropagation(),location.reload())},!0);
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Báo cáo điện mặt trời</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0b0b">
+<script>function applyTheme(e){document.documentElement.dataset.theme=e,document.querySelector("meta[name=theme-color]").content=e==="dark"?"#0b0b0b":"#f9f9f9"}applyTheme(localStorage.getItem("theme")==="light"?"light":"dark");
+</script>
+
+
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="login" hidden>
+  <form id="loginForm" class="login">
+    <img class="logo" src="icon-192.png" alt="" width="76" height="76">
+    <h1>Điện mặt trời nhà bạn</h1>
+    <p class="muted">Đăng nhập bằng tài khoản Solar Touch</p>
+
+    <div class="loginCard">
+      <label for="user">Tài khoản</label>
+      <input id="user" name="user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Nhập tài khoản" required>
+
+      <label for="pass">Mật khẩu</label>
+      <div class="passBox">
+        <input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+        <button type="button" id="showPass" aria-pressed="false">Hiện</button>
+      </div>
+
+      <label class="remember"><input type="checkbox" id="remember" checked> Lưu mật khẩu trên máy này</label>
+
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="primary submit">Đăng nhập</button>
+    </div>
+
+    <div class="themePick" role="group" aria-label="Giao diện">
+      <button type="button" data-theme-pick="dark">🌙 Tối</button>
+      <button type="button" data-theme-pick="light">☀️ Sáng</button>
+    </div>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <header>
+    <div>
+      <img class="brand" src="icon-192.png" alt="Điện mặt trời" width="44" height="44">
+      <h1 id="plantName"></h1>
+      <p class="muted" id="plantInfo"></p>
+    </div>
+    <div class="row">
+      <select id="plantSelect" aria-label="Chọn trạm" hidden></select>
+      <button id="refresh">Tải lại</button>
+      <button id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h8 M10 12h11 M17 8l4 4-4 4"/></svg>Đăng xuất</button>
+    </div>
+  </header>
+
+  <nav class="pages">
+    <button data-page="dash" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4l8 7M6 10v10h12V10M10 20v-5h4v5"/></svg>Tổng quan</button>
+    <button data-page="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9a3.5 3.5 0 1 1 6.2-2.2 M9 1.5v1.5 M2 9h1.5 M4 4l1 1 M14 4l-1 1 M9 20h9a3.5 3.5 0 0 0 .3-7a5 5 0 0 0-9.6 1A3 3 0 0 0 9 20z"/></svg>Dự báo</button>
+    <button data-page="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg>Thông báo</button>
+    <button data-page="devices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v15H6zM9 6h6v3H9zM9 14h.01M12 14h.01M15 14h.01M9 18v3M15 18v3"/></svg>Thiết bị</button>
+  </nav>
+
+  <div id="dash">
+  <nav class="filters">
+    <div class="tabs" role="tablist">
+      <button data-view="day" role="tab">Ngày</button>
+      <button data-view="week" role="tab">Tuần</button>
+      <button data-view="month" role="tab">Tháng</button>
+      <button data-view="year" role="tab">Năm</button>
+    </div>
+    <div class="row">
+      <button id="prev" aria-label="Kỳ trước">‹</button>
+      <input type="date" id="datePick" aria-label="Chọn ngày">
+      <select id="periodPick" aria-label="Chọn kỳ" hidden></select>
+      <button id="next" aria-label="Kỳ sau">›</button>
+      <button id="today">Hôm nay</button>
+    </div>
+  </nav>
+
+  <p id="status" class="muted" role="status"></p>
+  <div id="content">
+    <section id="flow"><div class="card skel skelFlow"></div></section>
+    <section id="bill"></section>
+    <h2 id="periodTitle">&nbsp;</h2>
+    <section class="tiles" id="tiles"><div class="tile skel skelTile"></div><div class="tile skel skelTile"></div><div class="tile skel skelTile"></div><div class="tile skel skelTile"></div><div class="tile skel skelTile"></div><div class="tile skel skelTile"></div></section>
+    <p class="muted note" id="cmpNote"></p>
+    <section id="ratios"><div class="card skel skelRatios"></div></section>
+    <div id="note"></div>
+    <section id="charts"><div class="card skel skelChart"></div></section>
+    <details class="card">
+      <summary id="tableTitle"></summary>
+      <div class="tableWrap"><table id="table"></table></div>
+      <button id="csv">Tải file Excel (CSV)</button>
+    </details>
+  </div>
+  </div>
+  <p id="devStatus" class="muted" role="status"></p>
+  <div id="devices" hidden>
+    <div id="devList"></div>
+  </div>
+  <div id="weather" hidden><div id="weather-now"></div><div id="forecast"></div><div id="payback"></div></div>
+  <div id="alerts" hidden><div id="errList"><section class="card"><h3>Lỗi thiết bị</h3><p class="muted">Đang kiểm tra…</p></section></div><div id="soil"></div></div>
+</main>
+
+<div id="pull" role="status" aria-label="Kéo xuống để tải lại"><i></i></div>
+<div id="tip" hidden></div>
+<script src="devices.js"></script>
+<script src="soil.js"></script>
+<script src="weather.js"></script>
+<script src="forecast.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

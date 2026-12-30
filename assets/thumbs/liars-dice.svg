@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="felt" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#b23a46"/><stop offset=".6" stop-color="#7a1f2b"/><stop offset="1" stop-color="#4f121b"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2a060c" flood-opacity=".55"/></filter>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff0a0"/><stop offset="1" stop-color="#2fb866"/></linearGradient>
+<clipPath id="body"><path d="M180 84V152L124 236Q110 264 140 268H260Q290 264 276 236L220 152V84Z"/></clipPath></defs>
+<rect width="400" height="400" fill="url(#felt)"/>
+<g filter="url(#sh)" transform="translate(72 22)">
+<path d="M180 84V152L124 236Q110 264 140 268H260Q290 264 276 236L220 152V84Z" fill="#e9fff2" fill-opacity=".2"/>
+<g clip-path="url(#body)"><path d="M100 196Q150 182 200 196T300 196V290H100Z" fill="url(#liq)"/><circle cx="168" cy="236" r="9" fill="#d6ffe6" opacity=".75"/><circle cx="214" cy="224" r="6" fill="#d6ffe6" opacity=".75"/><circle cx="238" cy="248" r="10" fill="#d6ffe6" opacity=".6"/><circle cx="196" cy="252" r="5" fill="#d6ffe6" opacity=".75"/></g>
+<path d="M180 84V152L124 236Q110 264 140 268H260Q290 264 276 236L220 152V84" fill="none" stroke="#f1fff6" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="168" y="74" width="64" height="16" rx="8" fill="#f1fff6"/>
+<path d="M188 100V146" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+<rect x="182" y="52" width="36" height="28" rx="7" fill="#b9814a"/><rect x="182" y="52" width="36" height="8" rx="4" fill="#d29a5f"/>
+</g>
+<g transform="rotate(-12 118 178)" filter="url(#sh)"><rect x="64" y="129" width="108" height="108" rx="22" fill="#b9c2c8"/><rect x="64" y="123" width="108" height="108" rx="22" fill="#fff"/><circle cx="92" cy="151" r="8.5" fill="#1d2330"/><circle cx="144" cy="151" r="8.5" fill="#1d2330"/><circle cx="118" cy="177" r="8.5" fill="#1d2330"/><circle cx="92" cy="203" r="8.5" fill="#1d2330"/><circle cx="144" cy="203" r="8.5" fill="#1d2330"/></g>
+<g transform="rotate(10 138 288)" filter="url(#sh)"><rect x="98" y="253" width="80" height="80" rx="17" fill="#b9c2c8"/><rect x="98" y="248" width="80" height="80" rx="17" fill="#fff"/><circle cx="138" cy="288" r="11" fill="#d33c32"/></g>
+</svg>

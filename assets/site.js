@@ -1,0 +1,26 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bg=$('.burger');bg&&bg.addEventListener('click',()=>{const o=$('nav.main').classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+/* how I work */
+$$('.how').forEach(h=>{const D=JSON.parse($('script',h).textContent),b=$$('.stepsb button',h);const go=i=>{b.forEach((x,k)=>{x.setAttribute('aria-selected',k===i);x.tabIndex=k===i?0:-1});$('h3',h).textContent=D[i][0];$('p',h).textContent=D[i][1]};b.forEach((x,i)=>{x.onclick=()=>go(i);x.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+b.length)%b.length;go(n);b[n].focus()}}})});
+/* short clips on hover / focus */
+$$('[data-clip]').forEach(c=>{let v;const m=$('.m,.sq',c);const on=()=>{if(v||still)return;v=document.createElement('video');Object.assign(v,{src:c.dataset.clip,muted:true,loop:true,playsInline:true});v.setAttribute('aria-hidden','true');v.style.opacity=0;v.onplaying=()=>v&&(v.style.opacity=1);m.append(v);v.play().catch(()=>{})},off=()=>{v&&v.remove();v=null};c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);c.addEventListener('focusin',on);c.addEventListener('focusout',off);c.addEventListener('touchstart',on,{passive:true})});
+/* game filter */
+const F=$$('.filters button');F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const g=b.dataset.g;$$('.cat article').forEach(a=>a.hidden=g!=='all'&&!a.dataset.t.split(' ').includes(g))});
+/* store-style gallery */
+$$('.gal').forEach(G=>{const st=$('.stage',G),T=$$('.thumbs button',G),dlg=$('dialog');const el=(t,o)=>Object.assign(document.createElement(t),o);
+const show=(i,play)=>{const t=T[i],k=t.dataset.k,s=t.dataset.s,p=t.dataset.p;T.forEach((x,j)=>x.setAttribute('aria-current',j===i));st.replaceChildren();
+if(k==='video'){/* plays by itself, on a loop, with no pause; visitors who asked for less motion get a normal player instead */
+const v=el('video',{src:s,poster:p,controls:still,muted:true,loop:true,playsInline:true,preload:'auto'});v.setAttribute('aria-label',t.getAttribute('aria-label'));st.append(v);
+if(!still){v.disablePictureInPicture=true;v.className='auto';const go=()=>v.isConnected&&v.play().catch(()=>{});v.onpause=()=>setTimeout(go,0);st.onclick=go;go();
+if('a' in t.dataset){const m=el('button',{className:'full snd'}),set=()=>{m.innerHTML=v.muted?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/></svg>';m.title=v.muted?'Turn sound on':'Turn sound off';m.setAttribute('aria-label',m.title)};m.onclick=()=>{v.muted=!v.muted;set()};set();st.append(m)}
+if(st.requestFullscreen){const f=el('button',{className:'full',title:'Full screen',innerHTML:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>'});f.setAttribute('aria-label','Full screen');f.onclick=()=>document.fullscreenElement?document.exitFullscreen():st.requestFullscreen();st.append(f)}}}
+else{const b=el('button',{className:'full',title:'Full screen',innerHTML:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>'});b.setAttribute('aria-label','Full screen');b.onclick=()=>{$('img',dlg).src=s;$('img',dlg).alt=t.getAttribute('aria-label');dlg.showModal()};st.append(el('img',{className:'blur',src:s,alt:''}),el('img',{className:'fit',src:s,alt:t.getAttribute('aria-label')}),b)}
+if(play!==0){const h=t.parentNode;h.scrollTo({left:t.offsetLeft-h.clientWidth/2+t.clientWidth/2,behavior:still?'auto':'smooth'})}};
+T.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&T[i+d]){T[i+d].focus();show(i+d)}}});if(T.length)show(0,0)});
+const dl=$('dialog');dl&&dl.addEventListener('click',()=>dl.close());
+
+// icon fans: each icon rises by how close the pointer is to it, so the lift glides along with the mouse
+document.querySelectorAll('.fan').forEach(f => { const card = f.closest('.b'), icons = [...f.children]; let mid = [];
+  card.addEventListener('pointerenter', () => { mid = icons.map(e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }); });
+  card.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; icons.forEach((el, i) => { const k = Math.max(0, 1 - Math.abs(e.clientX - mid[i]) / 78); el.style.setProperty('--l', (k * k * (3 - 2 * k)).toFixed(3)); }); });
+  card.addEventListener('pointerleave', () => icons.forEach(el => el.style.setProperty('--l', 0))); });

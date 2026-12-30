@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7de1"/><stop offset="1" stop-color="#6a4fd8"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0a1233" flood-opacity=".45"/></filter>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<circle cx="362" cy="38" r="92" fill="#fff" opacity=".08"/><circle cx="28" cy="376" r="106" fill="#fff" opacity=".07"/>
+<g filter="url(#sh)">
+  <rect x="58" y="58" width="284" height="284" rx="16" fill="#ffffff"/>
+  <g stroke="#b9c3de" stroke-width="2">
+    <path d="M105.3 58V342M152.7 58V342M247.3 58V342M294.7 58V342M58 105.3H342M58 152.7H342M58 247.3H342M58 294.7H342"/>
+  </g>
+  <g stroke="#2c3550" stroke-width="5" stroke-linecap="round">
+    <path d="M152.7 58V342M247.3 58V342M58 152.7H342M58 247.3H342"/>
+  </g>
+  <rect x="58" y="58" width="284" height="284" rx="16" fill="none" stroke="#2c3550" stroke-width="7"/>
+  <g font-family="Baloo 2, Nunito, Arial, sans-serif" font-weight="800" font-size="30" text-anchor="middle">
+    <g fill="#1c2233"><text x="81.7" y="92.6">5</text><text x="129" y="92.6">3</text><text x="223.7" y="92.6">7</text><text x="81.7" y="140">6</text><text x="176.3" y="140">1</text><text x="223.7" y="140">9</text><text x="270.9" y="140">5</text><text x="129" y="187.3">9</text><text x="176.3" y="187.3">8</text><text x="318.3" y="187.3">6</text><text x="81.7" y="234.7">8</text><text x="270.9" y="234.7">3</text></g>
+    <g fill="#2563d6"><text x="176.3" y="92.6">4</text><text x="270.9" y="92.6">2</text><text x="318.3" y="140">8</text><text x="223.7" y="187.3">2</text><text x="129" y="234.7">7</text><text x="176.3" y="282">6</text><text x="223.7" y="329.3">8</text></g>
+  </g>
+</g>
+</svg>
