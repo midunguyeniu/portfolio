@@ -1,3 +1,5 @@
+/* on the public site, old links that end in .html show the short address */
+if(/github\.io$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bg=$('.burger');bg&&bg.addEventListener('click',()=>{const o=$('nav.main').classList.toggle('open');bg.setAttribute('aria-expanded',o)});bg&&document.addEventListener('click',e=>{const n=$('nav.main');if(n.classList.contains('open')&&!e.target.closest('header.top')){n.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
 /* how I work */
