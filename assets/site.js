@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const bg=$('.burger');bg&&bg.addEventListener('click',()=>{const o=$('nav.main').classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+const bg=$('.burger');bg&&bg.addEventListener('click',()=>{const o=$('nav.main').classList.toggle('open');bg.setAttribute('aria-expanded',o)});bg&&document.addEventListener('click',e=>{const n=$('nav.main');if(n.classList.contains('open')&&!e.target.closest('header.top')){n.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
 /* how I work */
 $$('.how').forEach(h=>{const D=JSON.parse($('script',h).textContent),b=$$('.stepsb button',h);const go=i=>{b.forEach((x,k)=>{x.setAttribute('aria-selected',k===i);x.tabIndex=k===i?0:-1});$('h3',h).textContent=D[i][0];$('p',h).textContent=D[i][1]};b.forEach((x,i)=>{x.onclick=()=>go(i);x.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+b.length)%b.length;go(n);b[n].focus()}}})});
 /* short clips on hover / focus */
